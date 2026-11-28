@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "学习通·题面助手",
+  "version": "0.8.2",
+  "description": "视频暂停自动续播；播完自动打开章节测验；抓题→自建 OpenAI 兼容接口给参考答案，乱码题用页面字体画图→视觉模型转录后照答；可自动填到页面上；交卷后自动接下一节（默认不自动提交）。",
+  "icons": { "128": "icon128.png" },
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["*://*.chaoxing.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
